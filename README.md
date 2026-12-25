@@ -57,6 +57,10 @@ Rust axum 單一服務（綁 `127.0.0.1:8918`，前端內嵌 binary、無外部�
 
 詳見 [docs/API.md](docs/API.md)、[SKILL.md](SKILL.md)、[mcp/README.md](mcp/README.md)（誠實標示：未內建 MCP server）。
 
+## Telegram 查詢與推播範例
+
+[`telegram/`](telegram/) 提供標準函式庫 Python Bot 範例：`/status`、`/types`、`/concepts`、`/sources`、`/examplecheck` 指令查詢與規則變更訂閱推播。token 只走環境變數、chat id 白名單，詳見 [telegram/README.md](telegram/README.md)。
+
 ## 限制
 
 - 純文字檢核：PDF/Word 請先轉文字核對；掃描圖、表格版式、圖面內容不在檢核範圍
@@ -103,6 +107,10 @@ See the table in the Chinese section above; all fifteen links returned HTTP 200 
 - `POST /api/export`: same payload, returns the CSV report
 
 See [docs/API.md](docs/API.md), [SKILL.md](SKILL.md) and [mcp/README.md](mcp/README.md) (honest note: no built-in MCP server).
+
+## Telegram query & push example
+
+[`telegram/`](telegram/) contains a standard-library Python bot example: `/status`, `/types`, `/concepts`, `/sources`, `/examplecheck` queries plus rules-change subscription pushes. Token via environment only, chat-ID allow-list; see [telegram/README.md](telegram/README.md).
 
 ## Limitations
 
