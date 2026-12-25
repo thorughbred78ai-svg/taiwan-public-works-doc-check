@@ -1,0 +1,8 @@
+[Unit]
+Description=Taiwan Public-Works Document Checker (Rust axum) socket
+
+[Socket]
+ListenStream=127.0.0.1:8918
+
+[Install]
+WantedBy=sockets.target
