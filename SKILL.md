@@ -4,8 +4,8 @@
 Taiwan public-works document checker (Rust axum, 127.0.0.1:8918, bilingual).
 
 ## 何時使用 / When to use
-- 檢核品質計畫、監造計畫、施工計畫/進度、估驗計價文件、出流管制計畫書或一般計畫書的章節完整性、法規引用、常見缺失、數值一致性。
-- Check chapter completeness, regulation citations, common deficiencies and numeric consistency of the above document types.
+- 檢核品質計畫、監造計畫、施工計畫/進度、估驗計價文件、出流管制計畫書、查核缺失改善報告、查核紀錄、全民督工處理文件、檔案清冊或一般計畫書的章節完整性、法規引用、PDCA/三級品管、常見缺失、數值一致性（v1.1.0）。
+- Check chapter completeness, regulation citations, PDCA/three-tier QC, common deficiencies and numeric consistency of the above document types (v1.1.0).
 
 ## 啟動 / Run
 ```bash
@@ -16,7 +16,7 @@ cargo run --release   # http://127.0.0.1:8918
 ## API 快速範例 / Quick API example
 ```bash
 curl -s http://127.0.0.1:8918/api/rules
-curl -s "http://127.0.0.1:8918/api/example?lang=zh"
+curl -s "http://127.0.0.1:8918/api/example?lang=zh&doc_type=inspection-improvement"
 curl -s -X POST http://127.0.0.1:8918/api/check -H 'Content-Type: application/json' \
   -d '{"doc_type":"quality","text":"...","lang":"zh"}'
 curl -s -X POST http://127.0.0.1:8918/api/export -H 'Content-Type: application/json' \

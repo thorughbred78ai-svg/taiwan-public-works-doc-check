@@ -7,6 +7,13 @@
 // & Regulations Database / WRA), link-checked 2026-12-25, and users must
 // confirm the latest version on the official site.
 //
+// v1.1.0 adds inspection-improvement / inspection-record /
+// citizen-supervision / archives document types and quality-system
+// checks (PDCA completeness, three-tier QC responsibility, GPA article
+// specificity, improvement overdue, inspection grade consistency,
+// quality-deficiency penalty cap, citizen-supervision response times),
+// summarising public regulation concepts only (no textbook text copied).
+//
 // Checks: chapter completeness per document type, expected regulation
 // citations, common deficiencies (placeholders, empty sections, missing
 // TOC/version/signature block, possible personal data), and numeric
@@ -57,6 +64,69 @@ fn sources() -> Vec<Source> {
         Source { id: "water-act", name_zh: "水利法（全國法規資料庫，112-11-29修正）", name_en: "Water Act (MOJ Laws Database, amended 2023-11-29)", url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0110001", checked: SOURCE_CHECKED, http_status: 200, note_zh: "第83條之7出流管制計畫書應包括事項", note_en: "Article 83-7 lists outflow-control plan contents" },
         Source { id: "outflow-regs", name_zh: "出流管制計畫書與規劃書審核監督及免辦認定辦法（114-09-03修正）", name_en: "Outflow-control plan review/supervision/exemption regulations (amended 2025-09-03)", url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0110108", checked: SOURCE_CHECKED, http_status: 200, note_zh: "出流管制提送、審查、核定程序", note_en: "Outflow-control submission, review and approval procedure" },
         Source { id: "wra", name_zh: "經濟部水利署官網", name_en: "Water Resources Agency (WRA), MOEA", url: "https://www.wra.gov.tw/", checked: SOURCE_CHECKED, http_status: 200, note_zh: "出流管制格式與公告以水利署官網為準", note_en: "Outflow-control formats and notices per the WRA site" },
+        Source { id: "gpa63", name_zh: "政府採購法第63條（全國法規資料庫）", name_en: "Government Procurement Act Article 63 (MOJ Laws Database)", url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?PCode=A0030057&flno=63", checked: SOURCE_CHECKED, http_status: 200, note_zh: "採購契約以主管機關範本為原則、執行錯誤或管理不善之損害責任", note_en: "Procurement contracts follow the authority template in principle; liability for errors or poor management" },
+        Source { id: "gpa70-1", name_zh: "政府採購法第70條之1（全國法規資料庫）", name_en: "Government Procurement Act Article 70-1 (MOJ Laws Database)", url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=70-1", checked: SOURCE_CHECKED, http_status: 200, note_zh: "工程規劃設計安全衛生分析、圖說規範與費用量化編列", note_en: "Safety analysis, drawings/specifications and quantified safety costs in works planning and design" },
+        Source { id: "gpa101", name_zh: "政府採購法第101條（全國法規資料庫）", name_en: "Government Procurement Act Article 101 (MOJ Laws Database)", url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=101", checked: SOURCE_CHECKED, http_status: 200, note_zh: "刊登政府採購公報之事由；第102條異議、第103條拒絕往來期間請於法規資料庫續查", note_en: "Grounds for publication in the Government Procurement Gazette; see Articles 102 (objection) and 103 (debarment period) in the same database" },
+        Source { id: "pcc-gpa", name_zh: "政府採購法（工程會官網法規頁）", name_en: "Government Procurement Act (PCC regulations page)", url: "https://www.pcc.gov.tw/content/cp.aspx?n=2BE68E5656E06EFA", checked: SOURCE_CHECKED, http_status: 200, note_zh: "工程會官網採購法條文與修正對照下載頁", note_en: "PCC page for the Act text and amendment comparison downloads" },
+        Source { id: "inspection-org", name_zh: "工程施工查核小組組織準則（工程會官網）", name_en: "Regulations for the organization of construction inspection teams (PCC)", url: "https://www.pcc.gov.tw/content/index?eid=2871&type=C", checked: SOURCE_CHECKED, http_status: 200, note_zh: "依政府採購法第70條第4項訂定；查核小組設立、任務、召集人與查核委員", note_en: "Under GPA Article 70(4); inspection-team establishment, mission, convener and members" },
+        Source { id: "inspection-ops", name_zh: "工程施工查核小組作業辦法（工程會官網，112-08-09修正）", name_en: "Regulations for the operation of construction inspection teams (PCC, amended 2023-08-09)", url: "https://www.pcc.gov.tw/content/index?eid=2513&type=C", checked: SOURCE_CHECKED, http_status: 200, note_zh: "查核項目、件數、得不預先通知查核、成績等第與缺失改善追蹤；全國法規資料庫 pcode=D0070080 亦同", note_en: "Inspection items, counts, unannounced inspections, grade bands and deficiency follow-up; also MOJ database pcode D0070080" },
+        Source { id: "inspection-benchmark", name_zh: "工程施工查核作業參考基準（工程會官網）", name_en: "Construction inspection reference benchmarks (PCC)", url: "https://www.pcc.gov.tw/content/index?eid=2518&lang=1&type=C", checked: SOURCE_CHECKED, http_status: 200, note_zh: "建築、道路排水、橋樑、隧道、防洪防潮、廠房等查核細項基準", note_en: "Inspection detail benchmarks for buildings, roads/drainage, bridges, tunnels, flood/coastal works and plants" },
+        Source { id: "citizen-supervision", name_zh: "全民監督公共工程管制考核作業要點（工程會官網）", name_en: "Citizen supervision of public works: control and assessment guidelines (PCC)", url: "https://www.pcc.gov.tw/content/index?eid=6584&type=C&lang=1", checked: SOURCE_CHECKED, http_status: 200, note_zh: "全民督工通報案件之管制考核；通報、勘查、改善與回復流程以工程會最新規定為準", note_en: "Control/assessment of citizen-supervision reports; latest PCC rules prevail for reporting, site check, improvement and reply" },
+        Source { id: "archives-act", name_zh: "檔案法（全國法規資料庫）", name_en: "Archives Act (MOJ Laws Database)", url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=A0030134", checked: SOURCE_CHECKED, http_status: 200, note_zh: "政府機關檔案管理、歸檔、保存與應用之基本法源", note_en: "Basic legal basis for agency archives management, filing, retention and access" },
+    ]
+}
+
+
+#[derive(Serialize, Clone)]
+struct Concept {
+    id: &'static str,
+    title_zh: &'static str,
+    title_en: &'static str,
+    summary_zh: &'static str,
+    summary_en: &'static str,
+    source_ids: &'static [&'static str],
+}
+
+/// Public-regulation concept summaries (own wording, no textbook or
+/// regulation text reproduced). Each links to official sources above.
+fn concepts() -> Vec<Concept> {
+    vec![
+        Concept { id: "three-tier-qc", title_zh: "三級品管（品質管制／查證／查核）", title_en: "Three-tier quality management (control / verification / inspection)",
+            summary_zh: "第一級由承攬廠商建立品質管制系統（品質計畫、自主檢查、不合格品管制）；第二級由監造單位或主辦機關查證（審查計畫、抽驗、施工抽查）；第三級由主管機關工程施工查核小組查核品質與進度。三者權責不可互相取代，文件應能對應各級責任。",
+            summary_en: "Tier 1: the contractor runs quality control (quality plan, self-inspection, nonconforming control). Tier 2: the supervision unit / agency verifies (plan review, sampling, spot checks). Tier 3: the authority's inspection team audits quality and progress. The tiers do not substitute for each other; documents should map to each tier's responsibility.",
+            source_ids: &["gpa70", "inspection-org", "pcc"] },
+        Concept { id: "pdca", title_zh: "PDCA 管理循環（戴明循環）", title_en: "PDCA management cycle (Deming cycle)",
+            summary_zh: "品質管理以計畫（Plan）、執行（Do）、查核（Check）、改善（Action）循環持續改善：先訂目標與標準，依計畫施工，檢查結果與缺失，再矯正預防並回饋下一循環。品質計畫若只寫計畫、無查核與改善機制，循環即不完整。",
+            summary_en: "Quality management improves continuously through Plan-Do-Check-Action: set targets and standards, build to plan, check results and deficiencies, then correct/prevent and feed back into the next cycle. A quality plan with planning only, and no check/action mechanism, has an incomplete cycle.",
+            source_ids: &["pcc"] },
+        Concept { id: "quality-definition", title_zh: "品質定義（ISO 9000 概念）", title_en: "Definition of quality (ISO 9000 concept)",
+            summary_zh: "ISO 9000 將品質理解為客體的一組固有特性滿足要求的程度；套用到公共工程，即施工成果符合設計、圖說、規範與契約要求。文件檢核只能查形式與一致性，實體品質仍須檢驗、抽查與查核佐證。",
+            summary_en: "ISO 9000 treats quality as the degree to which a set of inherent characteristics fulfils requirements; for public works, the built result must meet the design, drawings, specifications and contract. Document checks cover form and consistency only; physical quality still needs testing, spot checks and inspection evidence.",
+            source_ids: &["pcc"] },
+        Concept { id: "gpa-quality-articles", title_zh: "政府採購法品管相關條文（第63／70／70-1／101-103條）", title_en: "GPA quality-related articles (63 / 70 / 70-1 / 101-103)",
+            summary_zh: "第63條為契約範本與損害責任；第70條為工程採購品質管理與查核小組法源；第70條之1為規劃設計安全衛生；第101至103條為刊登政府採購公報、異議與拒絕往來。引用時應標明條號，勿僅寫法名。",
+            summary_en: "Article 63: contract templates and liability. Article 70: works quality management and inspection teams. Article 70-1: safety in planning/design. Articles 101-103: gazette publication, objection and debarment. Cite the article number, not just the Act name.",
+            source_ids: &["gpa63", "gpa70", "gpa70-1", "gpa101", "pcc-gpa"] },
+        Concept { id: "unannounced-inspection", title_zh: "不預先通知查核", title_en: "Unannounced inspection",
+            summary_zh: "查核小組定期辦理查核，並得不預先通知赴工地查核，以現場查核為主、書面審查為輔。平時自主檢查、抽驗與文件紀錄應隨時可供查核，而非查核前補作。",
+            summary_en: "Inspection teams inspect periodically and may arrive unannounced; site inspection is primary and document review secondary. Self-inspection, sampling and records should be inspection-ready at all times, not produced just before a visit.",
+            source_ids: &["inspection-ops"] },
+        Concept { id: "deficiency-overdue", title_zh: "查核缺失改善與逾期", title_en: "Deficiency improvement and overdue cases",
+            summary_zh: "查核紀錄送達後，機關應於期限內檢討改善並報查核小組備查；改善報告應載明缺失、原因、改善措施、期限、完成證明與監造確認。逾期未改善者應說明原因並列管追蹤，成績丙等另有處置規定。",
+            summary_en: "After the inspection record is delivered, the agency must review and improve within the deadline and report back to the inspection team. The improvement report should state the deficiency, cause, measures, deadline, completion evidence and supervision confirmation. Overdue cases need reasons and tracked follow-up; grade-C results carry further consequences.",
+            source_ids: &["inspection-ops", "inspection-benchmark"] },
+        Concept { id: "quality-penalty", title_zh: "品質缺失懲罰性違約金", title_en: "Punitive damages for quality deficiencies",
+            summary_zh: "工程採購契約範本訂有品質缺失懲罰性違約金機制（依工程規模計點/計額，丙等加計，總額以契約約定上限為準，未載明時範本為契約價金總額20%）。實際計算與上限以個案契約為準，文件應載明依據與扣抵方式。",
+            summary_en: "The PCC contract template provides punitive damages for quality deficiencies (scaled by project size, increased for grade C, capped as the contract states; the template default cap is 20% of the contract price). Actual calculation and cap follow the individual contract; documents should state the basis and set-off method.",
+            source_ids: &["pcc-contract", "gpa63"] },
+        Concept { id: "citizen-supervision", title_zh: "全民督工（全民監督公共工程）", title_en: "Citizen supervision of public works",
+            summary_zh: "民眾可通報公共工程施工品質、安全、環境或進度缺失；主管機關應要求主辦機關儘速現場勘查、限期改善、回復通報人並列管考核。處理文件應保留通報編號、勘查與改善前後佐證及回復紀錄，個資應遮罩。",
+            summary_en: "Citizens may report quality, safety, environment or progress deficiencies in public works; the authority requires the agency to check the site promptly, improve within a deadline, reply to the reporter and track assessment. Case documents should keep the report number, before/after evidence and reply record, with personal data masked.",
+            source_ids: &["citizen-supervision", "pcc"] },
+        Concept { id: "archives", title_zh: "文件紀錄與檔案管理", title_en: "Document records and archives management",
+            summary_zh: "品質計畫的文件紀錄管理系統應與機關檔案管理銜接：分類歸檔、保存期限、調閱應用與銷毀核准均應有清冊與紀錄。查核、檢驗與改善佐證屬重要紀錄，保存年限以機關檔案分類表與檔案法規定為準。",
+            summary_en: "The quality plan's record system should connect with agency archives management: classification/filing, retention periods, access and approved destruction all need inventories and records. Inspection, testing and improvement evidence are key records; retention follows the agency classification schedule and the Archives Act.",
+            source_ids: &["archives-act", "pcc"] },
     ]
 }
 
@@ -138,7 +208,7 @@ fn doc_types() -> Vec<DocType> {
                 sec("traffic", "交通維持", "Traffic maintenance", &["交通維持", "traffic maintenance", "traffic management"]),
                 sec("emergency", "緊急應變", "Emergency response", &["緊急應變", "emergency response"]),
             ],
-            expected_citations: &["gpa", "osha"],
+            expected_citations: &["gpa", "gpa-safety", "osha"],
         },
         DocType {
             id: "valuation", name_zh: "估驗計價／請款文件", name_en: "Valuation / payment documents",
@@ -173,6 +243,72 @@ fn doc_types() -> Vec<DocType> {
                 sec("engineer", "承辦技師簽證", "Licensed engineer certification", &["承辦技師", "技師簽證", "licensed engineer", "engineer certification"]),
             ],
             expected_citations: &["water-act", "outflow-regs-cite"],
+        },
+        DocType {
+            id: "inspection-improvement", name_zh: "查核缺失改善報告", name_en: "Inspection deficiency improvement report",
+            basis_zh: "項目依工程施工查核小組作業辦法缺失改善追蹤概念整理（查核紀錄、期限內改善、報查核小組備查；格式與期限以查核紀錄及機關規定為準）",
+            basis_en: "Items follow the inspection-team operation regulations' deficiency follow-up concept (inspection record, improve within deadline, report back; format and deadline per the inspection record and agency rules)",
+            source_ids: &["inspection-ops", "inspection-org", "inspection-benchmark", "gpa70"],
+            sections: vec![
+                sec("insp-basic", "查核基本資料（查核日期／查核小組／查核成績）", "Inspection basics (date / team / grade)", &["查核日期", "查核小組", "查核成績", "inspection date", "inspection team", "inspection grade"]),
+                sec("insp-deficiencies", "查核缺失項目", "Inspection deficiencies", &["查核缺失", "缺失項目", "缺失內容", "deficiency item", "deficiencies"]),
+                sec("insp-cause", "缺失原因分析", "Deficiency cause analysis", &["原因分析", "缺失原因", "cause analysis", "root cause"]),
+                sec("insp-corrective", "改善措施／矯正措施", "Improvement / corrective measures", &["改善措施", "矯正措施", "improvement measure", "corrective measure", "corrective action"]),
+                sec("insp-deadline", "改善期限", "Improvement deadline", &["改善期限", "限期改善", "improvement deadline"]),
+                sec("insp-evidence", "改善完成證明／佐證照片", "Completion evidence / photos", &["改善完成", "佐證照片", "改善前後", "完成證明", "completion evidence", "before and after"]),
+                sec("insp-verification", "監造確認／複查", "Supervision confirmation / re-inspection", &["監造確認", "複查", "確認改善", "supervision confirmation", "re-inspection", "reinspection"]),
+                sec("insp-prevention", "再發防止／預防措施", "Recurrence prevention", &["再發防止", "預防措施", "防止再發", "recurrence prevention", "preventive action", "preventive measure"]),
+            ],
+            expected_citations: &["gpa", "inspection-ops-cite"],
+        },
+        DocType {
+            id: "inspection-record", name_zh: "工程施工查核紀錄／查核報告", name_en: "Construction inspection record / report",
+            basis_zh: "項目依工程施工查核小組組織準則與作業辦法查核項目整理（機關督導、監造查證、廠商品管三方面；書表格式以主管機關定之格式為準）",
+            basis_en: "Items follow the inspection-team organization/operation regulations (agency supervision, supervision verification, contractor QC; form formats per the competent authority)",
+            source_ids: &["inspection-org", "inspection-ops", "inspection-benchmark", "gpa70"],
+            sections: vec![
+                sec("rec-team", "查核小組組成（召集人／查核委員）", "Inspection team (convener / members)", &["召集人", "查核委員", "查核小組", "convener", "inspection member", "inspection team"]),
+                sec("rec-scope", "查核範圍／查核項目", "Inspection scope / items", &["查核範圍", "查核項目", "inspection scope", "inspection item"]),
+                sec("rec-agency", "機關品質督導機制", "Agency quality supervision", &["品質督導", "督導機制", "quality supervision"]),
+                sec("rec-supervision", "監造查證（抽驗／施工抽查）", "Supervision verification (sampling / spot checks)", &["監造", "抽驗", "施工抽查", "supervision", "sampling", "spot check"]),
+                sec("rec-contractor", "廠商品管（自主檢查／不合格品管制）", "Contractor QC (self-inspection / nonconforming control)", &["自主檢查", "不合格品", "品管組織", "self-inspection", "nonconforming", "quality control"]),
+                sec("rec-grade", "查核成績／評分等第", "Inspection grade / score", &["查核成績", "查核分數", "評分", "優等", "甲等", "乙等", "丙等", "inspection grade", "inspection score"]),
+                sec("rec-deficiency", "查核缺失與改善期限", "Deficiencies and improvement deadline", &["查核缺失", "改善期限", "缺失改善", "deficiency", "improvement deadline"]),
+                sec("rec-site", "現場查核／不預先通知註記", "Site inspection / unannounced note", &["現場查核", "不預先通知", "site inspection", "unannounced"]),
+            ],
+            expected_citations: &["gpa", "inspection-org-cite", "inspection-ops-cite"],
+        },
+        DocType {
+            id: "citizen-supervision", name_zh: "全民督工案件處理／回復文件", name_en: "Citizen-supervision case handling / reply",
+            basis_zh: "項目依全民監督公共工程通報處理概念整理（通報、現場勘查、限期改善、回復通報人、列管考核；時限與格式以工程會及主管機關最新規定為準）",
+            basis_en: "Items follow the citizen-supervision handling concept (report, site check, deadline improvement, reply to reporter, tracked assessment; time limits and format per the latest PCC/authority rules)",
+            source_ids: &["citizen-supervision", "pcc", "gpa70"],
+            sections: vec![
+                sec("cit-basic", "通報案件基本資料（通報編號／通報日期）", "Report basics (number / date)", &["通報編號", "案件編號", "通報日期", "report number", "case number", "report date"]),
+                sec("cit-category", "缺失類別／通報內容", "Deficiency category / report content", &["缺失類別", "通報內容", "通報事項", "deficiency category", "report content"]),
+                sec("cit-site", "現場勘查", "Site check", &["現場勘查", "勘查結果", "site check", "site inspection"]),
+                sec("cit-action", "處理情形／改善措施", "Handling / improvement measures", &["處理情形", "改善措施", "處理結果", "handling", "improvement measure"]),
+                sec("cit-deadline", "改善期限／完成日期", "Improvement deadline / completion date", &["改善期限", "完成日期", "改善完成", "improvement deadline", "completion date"]),
+                sec("cit-evidence", "佐證照片／改善前後對照", "Evidence photos / before-after", &["佐證照片", "改善前後", "照片", "evidence photo", "before and after"]),
+                sec("cit-reply", "回復通報人", "Reply to reporter", &["回復通報人", "回覆通報人", "回復民眾", "reply to reporter", "reply to the reporter"]),
+                sec("cit-close", "主管機關確認／結案列管", "Authority confirmation / closure", &["結案", "列管", "主管機關確認", "closure", "case closed"]),
+            ],
+            expected_citations: &["citizen-cite"],
+        },
+        DocType {
+            id: "archives", name_zh: "文件紀錄／檔案清冊", name_en: "Document records / archives inventory",
+            basis_zh: "項目依檔案法與品質計畫文件紀錄管理概念整理（分類歸檔、保存期限、調閱、銷毀核准；分類表與年限以機關規定為準）",
+            basis_en: "Items follow the Archives Act and quality-plan record-management concept (classification/filing, retention, access, approved destruction; schedule and periods per agency rules)",
+            source_ids: &["archives-act", "pcc"],
+            sections: vec![
+                sec("arc-class", "檔案分類／歸檔", "Classification / filing", &["檔案分類", "分類號", "歸檔", "classification", "filing"]),
+                sec("arc-inventory", "文件紀錄清冊", "Records inventory", &["清冊", "目錄清單", "文件清單", "inventory", "records list"]),
+                sec("arc-retention", "保存期限／保存年限", "Retention period", &["保存期限", "保存年限", "retention period", "retention"]),
+                sec("arc-access", "調閱／應用紀錄", "Access / use records", &["調閱", "檔案應用", "閱覽", "access record", "archive access"]),
+                sec("arc-destruction", "銷毀／移轉核准", "Destruction / transfer approval", &["銷毀", "移轉", "destruction", "transfer"]),
+                sec("arc-privacy", "保密／個資遮罩", "Confidentiality / personal-data masking", &["保密", "個資", "遮罩", "confidential", "personal data", "masking"]),
+            ],
+            expected_citations: &["archives-cite"],
         },
         DocType {
             id: "general", name_zh: "一般計畫書／文件", name_en: "General plan / document",
@@ -212,6 +348,11 @@ fn citations() -> Vec<Citation> {
         Citation { id: "osha", name_zh: "職業安全衛生法", name_en: "Occupational Safety and Health Act", aliases: &["職業安全衛生法", "occupational safety and health act"], source_id: "pcc" },
         Citation { id: "construction-act", name_zh: "營造業法", name_en: "Construction Industry Act", aliases: &["營造業法", "construction industry act"], source_id: "pcc" },
         Citation { id: "engineer-act", name_zh: "技師法", name_en: "Professional Engineers Act", aliases: &["技師法", "professional engineers act"], source_id: "pcc" },
+        Citation { id: "gpa-safety", name_zh: "政府採購法第70條之1（安全衛生）", name_en: "GPA Article 70-1 (safety and health)", aliases: &["第70條之1", "第七十條之一", "70-1條", "article 70-1"], source_id: "gpa70-1" },
+        Citation { id: "inspection-org-cite", name_zh: "工程施工查核小組組織準則", name_en: "Inspection-team organization regulations", aliases: &["工程施工查核小組組織準則", "查核小組組織準則", "inspection-team organization", "organization regulations for construction inspection"], source_id: "inspection-org" },
+        Citation { id: "inspection-ops-cite", name_zh: "工程施工查核小組作業辦法", name_en: "Inspection-team operation regulations", aliases: &["工程施工查核小組作業辦法", "查核小組作業辦法", "inspection-team operation", "operation regulations for construction inspection"], source_id: "inspection-ops" },
+        Citation { id: "citizen-cite", name_zh: "全民監督公共工程實施方案／全民督工", name_en: "Citizen supervision of public works scheme", aliases: &["全民監督公共工程", "全民督工", "citizen supervision"], source_id: "citizen-supervision" },
+        Citation { id: "archives-cite", name_zh: "檔案法", name_en: "Archives Act", aliases: &["檔案法", "archives act"], source_id: "archives-act" },
     ]
 }
 
@@ -607,6 +748,167 @@ fn check_document(doc_type_id: &str, text: &str) -> Result<CheckResult, String> 
             "values masked".into(), None));
     }
 
+    // 3b) quality-system checks (v1.1.0, public-regulation concepts)
+    let has_any = |keys: &[&str]| keys.iter().any(|k| contains_ci(&lower, k));
+    // PDCA completeness for quality/supervision plans, or whenever PDCA
+    // is invoked explicitly.
+    if dt.id == "quality" || dt.id == "supervision"
+        || has_any(&["pdca", "戴明", "管理循環", "deming"])
+    {
+        let phases: [(&str, &str, &[&str]); 4] = [
+            ("計畫（Plan）", "Plan", &["計畫", "plan"]),
+            ("執行（Do）", "Do", &["執行", "實施", "施工", "辦理", "(do)", " do ", "implement", "execution", "construction"]),
+            ("查核（Check）", "Check", &["查核", "檢查", "稽核", "抽查", "check", "audit", "inspect"]),
+            ("改善（Action）", "Action", &["改善", "矯正", "預防", "處置", "action", "corrective", "improve"]),
+        ];
+        let missing: Vec<&str> = phases.iter()
+            .filter(|(_, _, keys)| !has_any(keys))
+            .map(|(zh, _, _)| *zh).collect();
+        let missing_en: Vec<&str> = phases.iter()
+            .filter(|(_, _, keys)| !has_any(keys))
+            .map(|(_, en, _)| *en).collect();
+        if !missing.is_empty() {
+            findings.push(finding("PDCA_INCOMPLETE", "warn", "quality",
+                format!("PDCA 管理循環不完整，缺少：{}（計畫-執行-查核-改善應形成閉環）", missing.join("、")),
+                format!("PDCA cycle incomplete, missing: {} (plan-do-check-action should form a closed loop)", missing_en.join(", ")),
+                "pdca".into(), None));
+        }
+    }
+    // Three-tier QC responsibility mapping for quality/supervision plans.
+    if dt.id == "quality" || dt.id == "supervision" {
+        let tiers: [(&str, &str, &[&str]); 3] = [
+            ("第一級廠商品管", "tier 1 contractor QC", &["第一級", "一級品管", "廠商品管", "承攬廠商", "施工廠商", "品管組織", "tier 1", "contractor qc", "contractor quality"]),
+            ("第二級監造查證", "tier 2 supervision verification", &["第二級", "二級品管", "監造", "tier 2", "supervision"]),
+            ("第三級查核小組查核", "tier 3 inspection-team audit", &["第三級", "三級品管", "查核小組", "工程施工查核", "tier 3", "inspection team"]),
+        ];
+        let missing: Vec<&str> = tiers.iter().filter(|(_, _, k)| !has_any(k)).map(|(zh, _, _)| *zh).collect();
+        let missing_en: Vec<&str> = tiers.iter().filter(|(_, _, k)| !has_any(k)).map(|(_, en, _)| *en).collect();
+        if !missing.is_empty() {
+            findings.push(finding("THREE_TIER_INCOMPLETE", "warn", "quality",
+                format!("三級品管權責未完整對應，文件未提及：{}（廠商品管／監造查證／查核小組查核不可互相取代）", missing.join("、")),
+                format!("Three-tier QC responsibility not fully mapped; not mentioned: {} (contractor QC / supervision verification / inspection-team audit do not substitute for each other)", missing_en.join(", ")),
+                "three-tier".into(), None));
+        }
+    }
+    // GPA citation should name the article (63/70/70-1/101-103 etc.).
+    if has_any(&["政府採購法", "government procurement act"])
+        && !has_any(&["第63條", "第70條", "第70條之1", "第101條", "第102條", "第103條",
+                      "第六十三條", "第七十條", "第一百零一條", "第一百零二條", "第一百零三條",
+                      "article 63", "article 70", "article 101", "article 102", "article 103"])
+    {
+        findings.push(finding("GPA_ARTICLE_UNSPECIFIED", "warn", "quality",
+            "引用政府採購法但未標明條號（品管相關如第63條契約範本、第70條品質管理、第70條之1安全衛生、第101-103條刊登公報）".into(),
+            "Government Procurement Act cited without an article number (quality-related: Art. 63 contract template, Art. 70 quality management, Art. 70-1 safety, Arts. 101-103 gazette publication)".into(),
+            "gpa-article".into(), None));
+    }
+    // Inspection grade consistency: 90+ excellent, 80+ A, 70+ B, below 70 C
+    // (operation regulations grade bands; confirm latest version).
+    {
+        let scores = labeled_values(&lines, &["查核成績", "查核分數", "inspection score"]);
+        if let Some(score) = first_value(&scores) {
+            if (0.0..=100.0).contains(&score) {
+                let (expected_zh, expected_en) = if score >= 90.0 { ("優等", "excellent") }
+                    else if score >= 80.0 { ("甲等", "grade A") }
+                    else if score >= 70.0 { ("乙等", "grade B") }
+                    else { ("丙等", "grade C") };
+                for line in &lines {
+                    let ll = line.to_lowercase();
+                    if (line.contains("成績") || line.contains("分數") || ll.contains("grade") || ll.contains("score"))
+                        && ["優等", "甲等", "乙等", "丙等"].iter().any(|g| line.contains(g) && *g != expected_zh)
+                        && !line.contains(expected_zh)
+                    {
+                        findings.push(finding("INSPECTION_GRADE_MISMATCH", "warn", "quality",
+                            format!("查核分數 {score:.0} 分依等第區間應為{expected_zh}，文件標示等第不一致（90優/80甲/70乙/未滿70丙，以作業辦法最新版為準）"),
+                            format!("Inspection score {score:.0} falls in the {expected_en} band, but the stated grade differs (90+ excellent / 80+ A / 70+ B / below 70 C; latest regulations prevail)"),
+                            "grade".into(), scores.first().map(|v| v.1)));
+                        break;
+                    }
+                }
+                if score < 70.0 && !has_any(&["懲罰性違約金", "扣點", "處置", "檢討", "撤換", "punitive", "disposition"]) {
+                    findings.push(finding("GRADE_C_ACTION_MISSING", "warn", "quality",
+                        "查核成績未滿70分（丙等）但文件未提及處置（檢討、人員處置、品質缺失懲罰性違約金等，以作業辦法與契約為準）".into(),
+                        "Inspection score below 70 (grade C) but no disposition is mentioned (review, personnel action, quality-deficiency punitive damages; regulations and contract prevail)".into(),
+                        "grade-c".into(), scores.first().map(|v| v.1)));
+                }
+            }
+        }
+    }
+    // Quality-deficiency penalty vs contract cap (template default 20%).
+    {
+        let penalty = labeled_values(&lines, &["品質缺失懲罰性違約金", "懲罰性違約金", "punitive damages"]);
+        let contract_v = labeled_values(&lines, &["契約金額", "契約價金", "contract amount"]);
+        if let (Some(pen), Some(con)) = (first_value(&penalty), first_value(&contract_v)) {
+            if con > 0.0 && pen > con * 0.20 + 0.5 {
+                findings.push(finding("PENALTY_OVER_CAP", "warn", "quality",
+                    format!("品質缺失懲罰性違約金 {pen:.0} 超過契約金額20%（{:.0}）；範本未載明上限時為20%，個案以契約約定為準，請核對", con * 0.20),
+                    format!("Quality-deficiency punitive damages {pen:.0} exceed 20% of the contract amount ({:.0}); the template default cap is 20% when unstated, the individual contract prevails", con * 0.20),
+                    "penalty-cap".into(), penalty.first().map(|v| v.1)));
+            }
+        }
+    }
+    // Improvement deadline / overdue (inspection-improvement & citizen).
+    {
+        let all_dates = extract_dates(&lines);
+        let deadline = labeled_date(&lines, &["改善期限", "限期改善日期", "improvement deadline"], &all_dates);
+        let completed = labeled_date(&lines, &["改善完成日期", "完成日期", "completion date"], &all_dates);
+        if let (Some(dl), Some(done)) = (deadline, completed) {
+            if diff_days(dl, done) > 0 {
+                findings.push(finding("IMPROVEMENT_OVERDUE", "error", "quality",
+                    format!("改善完成日期晚於改善期限 {} 天（缺失改善逾期，應說明原因並列管追蹤）", diff_days(dl, done)),
+                    format!("Completion date is {} day(s) after the improvement deadline (overdue; state reasons and track follow-up)", diff_days(dl, done)),
+                    "overdue".into(), None));
+            }
+        }
+        if dt.id == "inspection-improvement" && deadline.is_some() && completed.is_none()
+            && !has_any(&["尚未完成", "改善中", "not yet completed", "in progress"])
+        {
+            findings.push(finding("IMPROVEMENT_COMPLETION_MISSING", "warn", "quality",
+                "已載明改善期限但未載明改善完成日期（或改善中狀態）".into(),
+                "Improvement deadline stated but no completion date (or in-progress status)".into(),
+                "completion-missing".into(), None));
+        }
+        if has_any(&["逾期"]) && !has_any(&["逾期原因", "逾期說明", "原因分析", "overdue reason"]) {
+            findings.push(finding("OVERDUE_REASON_MISSING", "warn", "quality",
+                "文件提及逾期但未說明逾期原因".into(),
+                "Document mentions overdue but gives no overdue reason".into(),
+                "overdue-reason".into(), None));
+        }
+        // Citizen-supervision response times (assistive thresholds from
+        // the scheme concept: site check within 3 days, general cases
+        // completed within 7 days; authority rules prevail).
+        if dt.id == "citizen-supervision" {
+            let reported = labeled_date(&lines, &["通報日期", "report date"], &all_dates);
+            let site = labeled_date(&lines, &["現場勘查日期", "勘查日期", "site check date"], &all_dates);
+            if let (Some(r), Some(sc)) = (reported, site) {
+                if diff_days(r, sc) > 3 {
+                    findings.push(finding("CITIZEN_RESPONSE_LATE", "warn", "quality",
+                        format!("現場勘查距通報 {} 天，超過3天輔助門檻（以主管機關規定為準）", diff_days(r, sc)),
+                        format!("Site check {} day(s) after the report, over the 3-day assistive threshold (authority rules prevail)", diff_days(r, sc)),
+                        "citizen-response".into(), None));
+                }
+            }
+            if let (Some(r), Some(done)) = (reported, completed) {
+                if diff_days(r, done) > 7
+                    && !has_any(&["延長", "特殊情形", "展延", "extension", "special case"])
+                {
+                    findings.push(finding("CITIZEN_IMPROVEMENT_LATE", "warn", "quality",
+                        format!("改善完成距通報 {} 天，超過一般案件7天輔助門檻且未說明延長/特殊情形（以主管機關規定為準）", diff_days(r, done)),
+                        format!("Completion {} day(s) after the report, over the 7-day general-case assistive threshold with no extension/special-case note (authority rules prevail)", diff_days(r, done)),
+                        "citizen-improvement".into(), None));
+                }
+            }
+        }
+    }
+    // Archives destruction needs approval mention.
+    if dt.id == "archives" && has_any(&["銷毀", "destruction"])
+        && !has_any(&["核准", "審核", "批准", "approval", "approved"])
+    {
+        findings.push(finding("ARCHIVE_DESTRUCTION_APPROVAL_MISSING", "warn", "quality",
+            "文件提及檔案銷毀但未提及核准/審核程序".into(),
+            "Archives destruction mentioned without an approval/review procedure".into(),
+            "archives-destruction".into(), None));
+    }
+
     // 4) numeric consistency
     let contract = labeled_values(&lines, &["契約金額", "契約價金", "contract amount"]);
     let cumulative = labeled_values(&lines, &["累計估驗金額", "累計估驗", "cumulative valuation amount", "cumulative valuation"]);
@@ -807,11 +1109,17 @@ fn export_csv(result: &CheckResult, lang: &str) -> String {
 
 // ---------------- synthetic examples (no personal data) ----------------
 
+#[cfg(test)]
 fn example_text(lang: &str) -> &'static str {
-    if lang == "en" {
-        EXAMPLE_EN
-    } else {
-        EXAMPLE_ZH
+    example_for("quality", lang)
+}
+
+fn example_for(doc_type: &str, lang: &str) -> &'static str {
+    match (doc_type, lang == "en") {
+        ("inspection-improvement", false) => EXAMPLE_IMPROVEMENT_ZH,
+        ("inspection-improvement", true) => EXAMPLE_IMPROVEMENT_EN,
+        (_, true) => EXAMPLE_EN,
+        _ => EXAMPLE_ZH,
     }
 }
 
@@ -877,6 +1185,40 @@ Completion date: 2026-06-30
 Duration: 120 days
 ";
 
+const EXAMPLE_IMPROVEMENT_ZH: &str = "\
+# 示範工程查核缺失改善報告（合成範例，非機關文件）
+版次：第1版，製作日期：2026-03-01
+目錄
+查核日期：2026-02-01，查核小組：示範查核小組
+查核成績：85 分，甲等
+查核缺失項目：混凝土蜂窩、鋼筋保護層不足
+改善措施：鑿除重澆並加強自主檢查
+改善期限：2026-02-15
+改善完成日期：2026-03-01
+佐證照片：改善前後對照如附件
+依據政府採購法及工程施工查核小組作業辦法辦理，逾期改善。
+契約金額：1,000,000 元
+品質缺失懲罰性違約金：300,000 元
+負責人簽名：王小明（合成範例）
+";
+
+const EXAMPLE_IMPROVEMENT_EN: &str = "\
+# Demo Inspection Deficiency Improvement Report (synthetic example)
+Version: 1, Date: 2026-03-01
+Table of contents
+Inspection date: 2026-02-01, inspection team: demo team
+Inspection score: 85, grade A
+Deficiency items: concrete honeycombing, insufficient cover
+Corrective measures: remove and recast, strengthen self-inspection
+Improvement deadline: 2026-02-15
+Completion date: 2026-03-01
+Evidence photos: before and after attached
+Handled under the Government Procurement Act and the inspection-team operation regulations; overdue improvement.
+Contract amount: 1,000,000
+Punitive damages: 300,000
+Signature: Demo (synthetic example)
+";
+
 // ---------------- HTTP handlers ----------------
 
 async fn health() -> Json<serde_json::Value> {
@@ -888,6 +1230,7 @@ async fn api_rules() -> Json<serde_json::Value> {
         "doc_types": doc_types(),
         "citations": citations(),
         "sources": sources(),
+        "concepts": concepts(),
         "source_checked": SOURCE_CHECKED,
         "disclaimer_zh": "檢核為輔助工具，不取代機關審查或技師簽證；法規以官網最新版為準。",
         "disclaimer_en": "Assistive checker only; it does not replace agency review or licensed-engineer certification. Latest official regulations prevail.",
@@ -896,9 +1239,11 @@ async fn api_rules() -> Json<serde_json::Value> {
 
 async fn api_example(Query(q): Query<HashMap<String, String>>) -> Json<serde_json::Value> {
     let lang = q.get("lang").map(|s| s.as_str()).unwrap_or("zh");
-    Json(json!({"doc_type": "quality", "lang": lang, "text": example_text(lang),
-        "note_zh": "合成範例，含刻意植入缺失（缺章節/佔位符/金額超契約/進度落後/日期錯誤等），無個資",
-        "note_en": "Synthetic example with planted defects (missing sections, placeholder, over-contract amount, progress lag, invalid date); no personal data"}))
+    let doc_type = q.get("doc_type").map(|s| s.as_str()).unwrap_or("quality");
+    let doc_type = if doc_type == "inspection-improvement" { doc_type } else { "quality" };
+    Json(json!({"doc_type": doc_type, "lang": lang, "text": example_for(doc_type, lang),
+        "note_zh": "合成範例，含刻意植入缺失（品質計畫：缺章節/佔位符/金額超契約/進度落後/日期錯誤；改善報告：逾期/未標條號/違約金超上限/缺原因分析等），無個資",
+        "note_en": "Synthetic example with planted defects (quality plan: missing sections, placeholder, over-contract amount, progress lag, invalid date; improvement report: overdue, unspecified article, penalty over cap, missing cause analysis); no personal data"}))
 }
 
 async fn api_check(Json(req): Json<CheckReq>) -> impl IntoResponse {
@@ -1034,7 +1379,7 @@ mod tests {
 第八章 矯正與預防措施\n矯正與預防措施說明如下。\n\
 第九章 內部品質稽核\n內部品質稽核計畫說明如下。\n\
 第十章 文件紀錄管理系統\n文件紀錄管理系統說明如下。\n\
-依據政府採購法第70條及公共工程施工品質管理作業要點辦理。\n\
+依據政府採購法第70條及公共工程施工品質管理作業要點辦理；三級品管：第一級廠商品管、第二級監造查證、第三級查核小組查核，PDCA計畫執行查核改善循環。\n\
 負責人簽名：王小明（合成範例）\n\
 契約金額：10,000,000 元\n本期估驗金額：2,000,000 元\n累計估驗金額：5,000,000 元\n保留款：100,000 元\n\
 預定進度：50%\n實際進度：52%\n開工日期：2026-01-01\n竣工日期：2026-06-30\n工期：180 天\n";
@@ -1089,7 +1434,74 @@ mod tests {
             assert_eq!(s.http_status, 200);
             assert_eq!(s.checked, "2026-12-25");
         }
-        assert_eq!(doc_types().len(), 6);
+        assert_eq!(doc_types().len(), 10);
+    }
+
+
+    #[test]
+    fn improvement_example_has_planted_defects() {
+        for lang in ["zh", "en"] {
+            let r = check_document("inspection-improvement", example_for("inspection-improvement", lang)).unwrap();
+            let c = codes(&r);
+            for expected in ["MISSING_SECTION", "IMPROVEMENT_OVERDUE", "PENALTY_OVER_CAP", "GPA_ARTICLE_UNSPECIFIED"] {
+                assert!(c.contains(&expected), "{lang} missing {expected}: {c:?}");
+            }
+            // missing: cause analysis, verification, prevention
+            assert_eq!(r.sections.iter().filter(|x| !x.present).count(), 3, "{lang}");
+        }
+        let r = check_document("inspection-improvement", EXAMPLE_IMPROVEMENT_ZH).unwrap();
+        assert!(codes(&r).contains(&"OVERDUE_REASON_MISSING"));
+    }
+
+    #[test]
+    fn pdca_and_three_tier_checks() {
+        // plan only: no check/action phases, no supervision/inspection tier
+        let text = "品質計畫\n目錄\n版次 1\n計畫範圍與施工要領，廠商品管組織。\n簽名\n";
+        let r = check_document("quality", text).unwrap();
+        let c = codes(&r);
+        assert!(c.contains(&"PDCA_INCOMPLETE"), "{c:?}");
+        assert!(c.contains(&"THREE_TIER_INCOMPLETE"), "{c:?}");
+    }
+
+    #[test]
+    fn grade_mismatch_and_grade_c() {
+        let text = "查核紀錄\n目錄\n版次 1\n查核成績：85 分，丙等\n簽名\n";
+        let r = check_document("inspection-record", text).unwrap();
+        assert!(codes(&r).contains(&"INSPECTION_GRADE_MISMATCH"), "{:?}", codes(&r));
+        let text2 = "查核紀錄\n目錄\n版次 1\n查核成績：65 分，丙等\n簽名\n";
+        let r2 = check_document("inspection-record", text2).unwrap();
+        assert!(codes(&r2).contains(&"GRADE_C_ACTION_MISSING"), "{:?}", codes(&r2));
+        assert!(!codes(&r2).contains(&"INSPECTION_GRADE_MISMATCH"));
+    }
+
+    #[test]
+    fn citizen_and_archives_checks() {
+        let text = "全民督工案件\n目錄\n版次 1\n通報編號 001\n通報日期：2026-01-01\n現場勘查日期：2026-01-10\n改善完成日期：2026-01-20\n簽名\n";
+        let r = check_document("citizen-supervision", text).unwrap();
+        let c = codes(&r);
+        assert!(c.contains(&"CITIZEN_RESPONSE_LATE"), "{c:?}");
+        assert!(c.contains(&"CITIZEN_IMPROVEMENT_LATE"), "{c:?}");
+        let text2 = "檔案清冊\n目錄\n版次 1\n檔案分類歸檔，保存期限十年，屆期銷毀。\n簽名\n";
+        let r2 = check_document("archives", text2).unwrap();
+        assert!(codes(&r2).contains(&"ARCHIVE_DESTRUCTION_APPROVAL_MISSING"), "{:?}", codes(&r2));
+    }
+
+    #[test]
+    fn concepts_link_to_known_sources() {
+        let src_ids: Vec<&str> = sources().iter().map(|x| x.id).collect();
+        assert_eq!(concepts().len(), 9);
+        for c in concepts() {
+            assert!(!c.source_ids.is_empty(), "{}", c.id);
+            for id in c.source_ids {
+                assert!(src_ids.contains(id), "concept {} unknown source {id}", c.id);
+            }
+        }
+        // every doc type source id resolves too
+        for d in doc_types() {
+            for id in d.source_ids {
+                assert!(src_ids.contains(id), "doc {} unknown source {id}", d.id);
+            }
+        }
     }
 
     #[test]

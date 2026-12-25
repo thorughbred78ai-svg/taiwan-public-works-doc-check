@@ -75,6 +75,8 @@ small{color:var(--muted)}a{color:var(--accent)}
   <section class="card">
     <h2 data-i18n="ruleLibrary"></h2>
     <div id="rules"></div>
+    <h3 data-i18n="concepts"></h3>
+    <div id="concepts"></div>
     <h3 data-i18n="sources"></h3>
     <div id="sources"></div>
   </section>
@@ -83,7 +85,7 @@ small{color:var(--muted)}a{color:var(--accent)}
 const I18N = {
   zh: {
     title: "台灣公共工程文件檢核平台",
-    subtitle: "計畫書／文件章節完整性、法規引用、常見缺失與數值一致性檢核（創作者 HHHuang，MIT）",
+    subtitle: "計畫書／查核改善／全民督工／檔案文件完整性、法規引用、PDCA與三級品管、常見缺失與數值一致性檢核 v1.1.0（創作者 HHHuang，MIT）",
     disclaimer: "檢核為輔助工具，不取代機關審查或技師簽證；法規以官網最新版為準。文件僅在本機記憶體檢核，不儲存；疑似個資僅計數遮罩，請於公開前捨棄。",
     docType: "文件類型", loadExample: "載入合成範例", upload: "上傳文字檔（.txt/.md/.csv）",
     placeholder: "貼上計畫書或文件全文（純文字），或上傳文字檔…",
@@ -91,17 +93,17 @@ const I18N = {
     privacy: "不儲存文件內容；請勿貼入機密或個資文件。",
     report: "檢核報告", sections: "章節完整性", citations: "法規引用",
     findings: "檢核發現", thSeverity: "嚴重度", thCategory: "類別", thMessage: "訊息", thLine: "行號",
-    ruleLibrary: "檢核規則庫", sources: "官方來源（連結實測）",
+    ruleLibrary: "檢核規則庫", sources: "官方來源（連結實測）", concepts: "品質管理制度概念摘要（公開法規概念，附官方來源）",
     score: "分數", completeness: "章節完整度", errors: "錯誤", warnings: "警告",
     present: "有", missing: "缺", expected: "預期引用", found: "已引用", notFound: "未引用",
     checkedOn: "實測日期", noFindings: "無檢核發現",
     sev: {error: "錯誤", warn: "警告", info: "資訊"},
-    cat: {completeness: "完整性", citation: "法規引用", deficiency: "常見缺失", numeric: "數值一致性", format: "格式"},
+    cat: {completeness: "完整性", citation: "法規引用", deficiency: "常見缺失", numeric: "數值一致性", format: "格式", quality: "品質管理制度"},
     langBtn: "English"
   },
   en: {
     title: "Taiwan Public-Works Document Checker",
-    subtitle: "Chapter completeness, regulation citations, common deficiencies and numeric consistency (by HHHuang, MIT)",
+    subtitle: "Plan / inspection-improvement / citizen-supervision / archives completeness, citations, PDCA and three-tier QC, deficiencies and numeric consistency v1.1.0 (by HHHuang, MIT)",
     disclaimer: "Assistive checker only; it does not replace agency review or licensed-engineer certification. Latest official regulations prevail. Documents are checked in local memory only and never stored; possible personal data is counted and masked. Remove it before sharing.",
     docType: "Document type", loadExample: "Load synthetic example", upload: "Upload text file (.txt/.md/.csv)",
     placeholder: "Paste the full plan or document text, or upload a text file...",
@@ -109,12 +111,12 @@ const I18N = {
     privacy: "Document content is not stored; do not paste confidential or personal-data documents.",
     report: "Check report", sections: "Chapter completeness", citations: "Regulation citations",
     findings: "Findings", thSeverity: "Severity", thCategory: "Category", thMessage: "Message", thLine: "Line",
-    ruleLibrary: "Rule library", sources: "Official sources (links verified)",
+    ruleLibrary: "Rule library", sources: "Official sources (links verified)", concepts: "Quality-system concept summaries (public regulation concepts, official sources)",
     score: "Score", completeness: "Completeness", errors: "Errors", warnings: "Warnings",
     present: "Present", missing: "Missing", expected: "expected", found: "cited", notFound: "not cited",
     checkedOn: "checked", noFindings: "No findings",
     sev: {error: "Error", warn: "Warning", info: "Info"},
-    cat: {completeness: "Completeness", citation: "Citation", deficiency: "Deficiency", numeric: "Numeric", format: "Format"},
+    cat: {completeness: "Completeness", citation: "Citation", deficiency: "Deficiency", numeric: "Numeric", format: "Format", quality: "Quality system"},
     langBtn: "Switch to Chinese"
   }
 };
@@ -153,6 +155,13 @@ function renderRules() {
     <h4>${esc(lang === "en" ? d.name_en : d.name_zh)}</h4>
     <p><small>${esc(lang === "en" ? d.basis_en : d.basis_zh)}</small></p>
     <ul>${d.sections.map(s => `<li>${esc(lang === "en" ? s.name_en : s.name_zh)}</li>`).join("")}</ul>`).join("");
+  const srcById = Object.fromEntries((rulesData.sources || []).map(x => [x.id, x]));
+  $("concepts").innerHTML = (rulesData.concepts || []).map(c => `
+    <h4>${esc(lang === "en" ? c.title_en : c.title_zh)}</h4>
+    <p>${esc(lang === "en" ? c.summary_en : c.summary_zh)}</p>
+    <p><small>${(c.source_ids || []).map(id => srcById[id]
+      ? `<a href="${esc(srcById[id].url)}" target="_blank" rel="noopener">${esc(lang === "en" ? srcById[id].name_en : srcById[id].name_zh)}</a>`
+      : esc(id)).join(" / ")}</small></p>`).join("");
   $("sources").innerHTML = "<ul>" + rulesData.sources.map(s => `
     <li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(lang === "en" ? s.name_en : s.name_zh)}</a>
     <small> (HTTP ${s.http_status}, ${t().checkedOn} ${esc(s.checked)}) ${esc(lang === "en" ? s.note_en : s.note_zh)}</small></li>`).join("") + "</ul>";
@@ -188,7 +197,7 @@ async function runCheck() {
 $("checkBtn").addEventListener("click", () => runCheck().catch(e => { $("error").textContent = String(e); }));
 $("docType").addEventListener("change", renderBasis);
 $("exampleBtn").addEventListener("click", async () => {
-  const data = await (await fetch("/api/example?lang=" + lang)).json();
+  const data = await (await fetch("/api/example?lang=" + lang + "&doc_type=" + encodeURIComponent($("docType").value))).json();
   $("docType").value = data.doc_type;
   $("docText").value = data.text;
   renderBasis();
