@@ -1,3 +1,19 @@
+# Taiwan Public-Works Doc Check — Catch missing chapters before review
+
+> **Pain point:** Public-works documents fail review on completeness and citations. This checker validates chapters, regulation references, common deficiencies and numeric consistency.
+
+[English](#english) | [繁體中文](#zh-tw)
+
+**One-line install:** `git clone https://github.com/thorughbred78ai-svg/taiwan-public-works-doc-check && cd taiwan-public-works-doc-check && cargo run --release → http://127.0.0.1:8918`
+
+![screenshot](docs/screenshot.png)
+
+**Ecosystem:** [Taiwan GIS AI](https://github.com/thorughbred78ai-svg/taiwan-gis-ai) · [Gov Data MCP](https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp) · [Showcase](https://thorughbred78ai-svg.github.io/)
+
+---
+
+<a id="zh-tw"></a>
+
 # 台灣公共工程文件檢核平台（taiwan-public-works-doc-check）
 
 [繁體中文](#繁體中文) | [English](#english)
