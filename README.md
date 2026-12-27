@@ -135,3 +135,9 @@ See [docs/API.md](docs/API.md), [SKILL.md](SKILL.md) and [mcp/README.md](mcp/REA
 - The 5% retainage, progress-lag, 20% penalty-cap, citizen-supervision 3/7-day and grade-band thresholds are assistive; contract/authority terms prevail
 - PDCA/three-tier checks are keyword-based and may false-negative on different wording; concept summaries do not replace regulation text or agency interpretation
 - Results do not replace agency review, supervision review or engineer certification
+
+## Bind address / 綁定位址
+
+By default the server binds `127.0.0.1` on its default port. Set `PORT` to change the port, or `BIND_ADDR=host:port` to override the full bind address (e.g. `BIND_ADDR=127.0.0.1:9000`). If the address is already in use, the program prints an error and exits non-zero. Binding a non-loopback address exposes the service to your network — do so only intentionally.
+
+預設綁定 `127.0.0.1` 與預設埠。可用 `PORT` 改埠，或以 `BIND_ADDR=host:port` 覆寫完整綁定位址（例如 `BIND_ADDR=127.0.0.1:9000`）。位址已被占用時，程式會印出錯誤並以非零狀態退出。綁定非 loopback 位址會將服務暴露於網路，請僅在有意為之時使用。
